@@ -1744,7 +1744,7 @@ lc-chat-widget,
 #lc_text-widget,
 .chat-widget,
 .lc_text-widget,
-[data-widget-id] {
+[data-widget-id]:not(script) {
   bottom: var(--chat-offset) !important;
   z-index: 80 !important; /* below the call bar, which is 90 */
 }
