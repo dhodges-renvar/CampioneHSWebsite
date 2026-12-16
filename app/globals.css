@@ -1718,16 +1718,35 @@ textarea:focus {
 }
 
 /* ------------------------------------------------------- chat widget
-   The widget is injected by a third-party script, so it is reached by
-   attribute rather than by a class of ours. If the vendor changes its
-   markup, this is the one block to update — the selector list is the only
-   place the widget's DOM is referenced. */
+   The HighLevel widget is injected by a third-party script and renders into
+   its own shadow DOM, so the only thing reachable from here is the host
+   element. That is all we need: the host is what carries the fixed position.
 
+   WHY THIS BLOCK EXISTS. On mobile the call bar owns the bottom 72px, and
+   "Call now" is the single most valuable control on this site. A chat bubble
+   parked on top of it costs real phone calls. So the host gets lifted clear,
+   and the call bar outranks it either way.
+
+   The vendor's markup is not under our control and its class names have
+   changed before, so several likely host names are covered. If the bubble
+   ever sits on the call bar again, inspect it, take the OUTERMOST element's
+   tag/id/class, and add it to this one list — nothing else references the
+   widget's DOM.
+
+   A more durable fix, if the vendor offers it: set the bubble's bottom offset
+   in the HighLevel widget settings. A vendor-side offset survives their
+   markup changes; a selector does not. */
+
+chat-widget,
+lc-chat-widget,
+#chat-widget,
 #chat-widget-holder,
+#lc_text-widget,
+.chat-widget,
 .lc_text-widget,
-chat-widget {
+[data-widget-id] {
   bottom: var(--chat-offset) !important;
-  z-index: 80 !important; /* under the call bar (90), never over it */
+  z-index: 80 !important; /* below the call bar, which is 90 */
 }
 
 @media (min-width: 1000px) {
@@ -1736,10 +1755,25 @@ chat-widget {
   }
 }
 
+/* Belt and braces. If the vendor renames its host and none of the selectors
+   above match, the widget keeps whatever z-index it ships with — often the
+   maximum. The call bar is ours, so it is raised high enough to stay on top
+   and stay tappable no matter what lands beside it. The bubble may then sit
+   behind the bar rather than above it, which is the right way round: a
+   partially covered chat bubble is a far smaller loss than a buried phone
+   number. */
+.callbar {
+  z-index: 2147483000;
+}
+
 @media print {
+  chat-widget,
+  lc-chat-widget,
+  #chat-widget,
   #chat-widget-holder,
-  .lc_text-widget,
-  chat-widget {
+  #lc_text-widget,
+  .chat-widget,
+  .lc_text-widget {
     display: none !important;
   }
 }
