@@ -4,6 +4,7 @@ import Hero from '@/components/Hero';
 import Crumbs from '@/components/Crumbs';
 import JsonLd from '@/components/JsonLd';
 import { SITE } from '@/lib/site';
+import { SMS_PROGRAM } from '@/lib/sms';
 import { graph, breadcrumbs, webPage } from '@/lib/schema';
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
 };
 
-const UPDATED = 'October 22, 2026';
+const UPDATED = 'December 15, 2026';
 
 export default function PrivacyPage() {
   return (
@@ -21,7 +22,7 @@ export default function PrivacyPage() {
         imageKey="privacy"
         kicker="Legal"
         title="Privacy Policy"
-        lead="What this site collects, where it goes, and how to get it removed. Written to describe what actually happens, not to cover every eventuality in language nobody reads."
+        lead="What we collect when you fill in the form, call us or use the chat, where it goes, and how to get it removed. Written to describe what actually happens, not to cover every eventuality in language nobody reads."
         align="center"
       />
 
@@ -34,10 +35,12 @@ export default function PrivacyPage() {
           <div className="stack">
             <h2>The short version</h2>
             <p>
-              The only information this website collects is what you type into the estimate form,
-              plus basic technical information every web server receives. We use it to quote your
-              job and contact you about it. We do not sell it, rent it, or share it with anyone who
-              is not helping us run the business. If you want it deleted, ask and we will delete it.
+              We collect what you type into the estimate form, what you tell us on the phone or in
+              the chat, and basic technical information every web server receives. We use it to
+              quote your job and contact you about it. We do not sell it, rent it, or share it with
+              anyone who is not helping us run the business. We only text you if you have ticked a
+              box asking us to — giving us your phone number is not the same thing. If you want
+              your information deleted, ask and we will delete it.
             </p>
           </div>
 
@@ -60,9 +63,26 @@ export default function PrivacyPage() {
               anything you write in the message field.
             </p>
             <p>
+              <b>What you tell us on the phone.</b> Calls to our business line are answered by an
+              automated voice assistant working on our behalf. It can answer questions about our
+              services, take details about your project and book appointments. We collect what you
+              give it — your name, contact details, the property address, a description of the work
+              and any appointment you arrange. The assistant processes the audio of the call in
+              order to understand and respond, and we keep a transcript or written summary in our
+              records so whoever follows up can see what you have already said. Calls may also be
+              recorded. Georgia law allows recording a conversation with the consent of one party.
+              If you would rather speak to a person, or would rather not be recorded, say so and we
+              will accommodate it.
+            </p>
+            <p>
+              <b>What you tell the chat assistant.</b> The chat on this site is software, not a
+              person. We keep the conversation so that whoever calls you back can read it. Using
+              the chat does not sign you up for text messages.
+            </p>
+            <p>
               <b>What arrives automatically.</b> Which page you submitted from, your browser&rsquo;s
               user-agent string, and a one-way hash of your IP address. We store the hash rather
-              than the address itself — it lets us recognise repeat submissions from the same
+              than the address itself — it lets us recognize repeat submissions from the same
               source without keeping information we have no use for.
             </p>
             <p>
@@ -86,6 +106,34 @@ export default function PrivacyPage() {
           </div>
 
           <div className="stack">
+            <h2>Text messages</h2>
+            <p>
+              If you tick the box on our estimate form or sign up at{' '}
+              <Link href="/sms-opt-in">our text message signup page</Link>, we use your mobile
+              number to text you about your project inquiry, appointment scheduling, estimates and
+              related service updates. Consent is always optional and is never a condition of
+              buying anything from us.
+            </p>
+            <p>
+              <b>Giving us your number is not consent to text you.</b> We treat that as a separate
+              choice and record it separately. You can ask for a callback without agreeing to
+              receive texts, and we do not infer consent from an existing customer relationship.
+            </p>
+            <p>{SMS_PROGRAM.mobileDataClause}</p>
+            <p>
+              Stop at any time by replying <b>STOP</b> to any message from us. Reply <b>HELP</b> for
+              assistance, or call <a href={SITE.phoneHref}>{SITE.phone}</a>. Program details,
+              including message frequency and rates, are in our{' '}
+              <Link href="/terms">Terms and Conditions</Link>.
+            </p>
+            <p>
+              We keep a dated record of when consent was given or withdrawn, the number it applied
+              to, how it was collected and the exact wording you were shown at the time. We keep
+              those records so we can show that any message we sent was authorized.
+            </p>
+          </div>
+
+          <div className="stack">
             <h2>Where it goes</h2>
             <p>
               Form submissions are stored in our customer database, hosted by Supabase on servers
@@ -93,6 +141,16 @@ export default function PrivacyPage() {
               sees it the same day. The website itself is hosted by Vercel. These three companies
               process the information on our behalf and under contract; they are not permitted to
               use it for their own purposes.
+            </p>
+            <p>
+              <b>How your record moves between our systems.</b> However you reach us — the form
+              here, the chat, or a call answered by our voice assistant — we build one customer
+              record, so nothing is lost between channels and you are not asked the same questions
+              twice. Your contact details, project description and appointment are synchronized
+              between our own operations database and the communications platform our provider uses
+              to answer calls and send messages. Your text messaging consent, or the absence of it,
+              travels with that record, and we do not send service or marketing texts to anyone
+              whose record does not carry consent, whichever system it came from.
             </p>
             <p>
               We do not sell personal information, and we do not share it with anyone else except
@@ -105,9 +163,9 @@ export default function PrivacyPage() {
             <h2>How long we keep it</h2>
             <p>
               Estimate requests stay in our records for as long as we might reasonably need them —
-              to honour a quote, to handle a warranty question, or to meet record-keeping
+              to honor a quote, to handle a warranty question, or to meet record-keeping
               obligations. In practice that means several years for work we performed, and a
-              shorter period for enquiries that never became jobs. When you ask us to delete your
+              shorter period for inquiries that never became jobs. When you ask us to delete your
               information we will, except where we are required to keep a record of a completed
               transaction.
             </p>

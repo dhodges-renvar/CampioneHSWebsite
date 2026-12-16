@@ -67,6 +67,9 @@ export default function Footer() {
               <li>
                 <Link href="/contact">Request an estimate</Link>
               </li>
+              <li>
+                <Link href="/sms-opt-in">Text message signup</Link>
+              </li>
             </ul>
           </div>
 

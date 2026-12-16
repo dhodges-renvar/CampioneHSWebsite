@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { DIVISIONS } from '@/lib/divisions';
 import { SITE } from '@/lib/site';
 import { IconCheck } from './Icons';
+import SmsConsent from './SmsConsent';
+import { DISCLOSURE_VERSION } from '@/lib/sms';
 
 export default function LeadForm({ division = '' }: { division?: string }) {
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
@@ -30,6 +32,9 @@ export default function LeadForm({ division = '' }: { division?: string }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...data,
+          // An unchecked box is simply absent from FormData, which is what we
+          // want: no key means no grant, and no grant is not a revocation.
+          sms_disclosure_version: DISCLOSURE_VERSION,
           t0: t0.current,
           page: typeof window !== 'undefined' ? window.location.pathname : '',
         }),
@@ -145,6 +150,11 @@ export default function LeadForm({ division = '' }: { division?: string }) {
           The more you put here, the more useful the first conversation is.
         </span>
       </div>
+
+      {/* Optional, unchecked, and never gates submission. A customer can ask
+          for a callback without agreeing to texts — the phone number above is
+          not consent on its own. See components/SmsConsent.tsx. */}
+      <SmsConsent />
 
       {/* honeypot — hidden from people, irresistible to bots */}
       <div aria-hidden style={{ position: 'absolute', left: '-9999px', opacity: 0 }}>

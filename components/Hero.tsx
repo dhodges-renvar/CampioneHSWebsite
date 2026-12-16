@@ -10,11 +10,11 @@ type Props = {
   title: ReactNode;
   lead?: ReactNode;
   children?: ReactNode;
-  /** Division colour. Tints the built field and the kicker rule. */
+  /** Division color. Tints the built field and the kicker rule. */
   accent?: string;
   variant?: 'home' | 'page';
   align?: 'left' | 'center';
-  /** A solid colour bar instead of the six-segment deck rule. Used on division pages. */
+  /** A solid color bar instead of the six-segment deck rule. Used on division pages. */
   footRule?: string;
   facts?: { value: string; label: string }[];
 };

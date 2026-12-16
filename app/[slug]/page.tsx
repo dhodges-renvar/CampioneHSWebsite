@@ -72,7 +72,7 @@ export default async function DivisionPage({ params }: Params) {
             {d.name} in {SITE.city}, GA
             <br />
             {/* The division hue lightened for a dark hero — see .hero h1 .accent-line.
-                The raw colour is tuned for ink on paper and reads at about 1.5:1
+                The raw color is tuned for ink on paper and reads at about 1.5:1
                 against a near-black hero, which is not a headline, it is a stain. */}
             <span className="accent-line">{d.tagline}</span>
           </>

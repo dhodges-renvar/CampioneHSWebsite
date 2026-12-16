@@ -7,11 +7,11 @@ export type Division = {
   name: string;
   /** Short label for the fan-deck row. Keep to one or two words. */
   short: string;
-  /** The division colour, straight off the Home Services fan deck. */
+  /** The division color, straight off the Home Services fan deck. */
   color: string;
   /** Same hue, darkened where needed so it passes contrast as TEXT on paper. */
   colorText: string;
-  /** Text colour to use ON TOP of `color`. Light swatches take ink, not white. */
+  /** Text color to use ON TOP of `color`. Light swatches take ink, not white. */
   colorOn: string;
   /** Who the page is written for. Changes the CTA and the proof block. */
   audience: 'home' | 'trade';

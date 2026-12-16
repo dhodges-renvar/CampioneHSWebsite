@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { createHash } from 'crypto';
 import { SITE } from '@/lib/site';
 import { rateLimit, LEAD_PER_IP, LEAD_GLOBAL } from '@/lib/ratelimit';
+import { toE164, DISCLOSURE_VERSION, CONSENT_PURPOSE } from '@/lib/sms';
 
 /** Biggest body we will even parse. A real lead is a couple of kB. */
 const MAX_BODY = 32 * 1024;
@@ -32,6 +33,17 @@ const FIELDS = [
   'page',
 ] as const;
 
+/* --- SMS consent ----------------------------------------------------------
+   Consent is deliberately NOT in FIELDS. Those get echoed into the
+   notification email and the push, and a consent flag is noise to whoever is
+   reading a lead at 7am. It travels to the database only.
+
+   The checkbox is absent from the payload when unchecked, which is the whole
+   design: a missing key means consent was not granted on this submission. It
+   does NOT mean a previously granted consent was withdrawn, and nothing below
+   ever writes a revocation. Only a STOP reply or a direct request does that. */
+const consentGranted = (v: unknown) => v === 'yes' || v === true || v === 'on';
+
 const clean = (v: unknown, max = 2000) =>
   typeof v === 'string' ? v.trim().slice(0, max) : '';
 
@@ -54,6 +66,27 @@ async function toSupabase(body: Payload) {
   if (!res.ok) {
     return { ok: false, reason: 'rejected' as const, detail: await res.text() };
   }
+  return { ok: true as const };
+}
+
+/** Writes one append-only consent event. Grants only — see the SQL for why. */
+async function recordConsent(payload: Record<string, string | undefined>) {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return { ok: false, reason: 'not_configured' as const };
+
+  const res = await fetch(`${url.replace(/\/$/, '')}/rest/v1/rpc/record_web_sms_consent`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+    },
+    body: JSON.stringify({ p: payload }),
+    cache: 'no-store',
+  });
+
+  if (!res.ok) return { ok: false, reason: 'rejected' as const, detail: await res.text() };
   return { ok: true as const };
 }
 
@@ -129,7 +162,7 @@ async function toPushover(body: Payload) {
   };
 
   // Tapping the notification dials them. The number is in the body too, in
-  // case the handset does not honour a tel: link from a notification.
+  // case the handset does not honor a tel: link from a notification.
   const digits = (body.phone || '').replace(/\D/g, '');
   if (digits.length >= 10) {
     params.url = `tel:+1${digits.slice(-10)}`;
@@ -225,6 +258,35 @@ export async function POST(req: Request) {
     ip && ip !== 'unknown' ? createHash('sha256').update(ip).digest('hex').slice(0, 32) : '';
   body.user_agent = clean(req.headers.get('user-agent'), 300);
 
+  /* Consent is recorded by its own RPC, AFTER the lead lands — never folded
+     into intake_web_lead. That function is working and the spec says not to
+     disturb lead submission, so it is not touched.
+
+     The failure direction matters more than atomicity here. If the consent
+     write fails we have a lead with no consent, which means no messages get
+     sent — fail-safe. The dangerous direction is a contact reachable by the
+     messaging platform with no consent beside it, and that cannot arise from
+     this path: no consent row simply means may_text() returns false.
+
+     Only recorded when the box was ticked AND the number is dialable. Consent
+     against an unusable number is not consent, it is a bad record. */
+  const consentPhone = toE164(body.phone);
+  const wantsSms = consentGranted(input.sms_consent) && !!consentPhone;
+  const consentPayload = wantsSms
+    ? {
+        first_name: body.first_name,
+        last_name: body.last_name,
+        email: body.email,
+        phone: consentPhone,
+        consent_source: 'web_inquiry_form',
+        consent_purpose: CONSENT_PURPOSE,
+        disclosure_version: clean(input.sms_disclosure_version, 40) || DISCLOSURE_VERSION,
+        page: body.page,
+        ip_hash: body.ip_hash,
+        user_agent: body.user_agent,
+      }
+    : null;
+
   // Three independent paths on purpose. The lead is only actually lost if the
   // database failed AND nothing reached a human, so they are judged together
   // rather than each one being treated as critical.
@@ -245,6 +307,21 @@ export async function POST(req: Request) {
       },
       { status: 502 }
     );
+  }
+
+  /* Fire and log. A consent failure never fails the lead — the customer asked
+     for a callback and that is what the form promised them. But it is logged
+     loudly, because somebody consented and we did not capture it, and that has
+     to be recoverable by hand. */
+  if (consentPayload) {
+    const consent = await recordConsent(consentPayload);
+    if (!consent.ok) {
+      console.error('[lead] SMS CONSENT NOT RECORDED — add by hand', {
+        phone: consentPayload.phone,
+        name: body.first_name,
+        ...consent,
+      });
+    }
   }
 
   if (!db.ok) console.error('[lead] not stored, but a notification went out', db);

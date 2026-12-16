@@ -1,6 +1,6 @@
 'use client';
 
-/* The last line of defence: an error in the root layout itself, where neither
+/* The last line of defense: an error in the root layout itself, where neither
    the header, the footer nor the stylesheet can be assumed to have loaded.
    Everything here is inline on purpose — this file cannot depend on anything
    that might be the thing that broke. */

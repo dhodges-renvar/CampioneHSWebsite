@@ -3,7 +3,7 @@
    ----------------------------------------------------------------------------
    Background images appear in hero sections and nowhere else on this site.
    Where there is no photograph, the hero renders a built field instead — ink,
-   a raked wash in the division colour, and fine grain — so a page without one
+   a raked wash in the division color, and fine grain — so a page without one
    still looks finished.
 
    TO ADD OR SWAP A PHOTO (one line each):
@@ -42,6 +42,7 @@ export const HERO_IMAGES: Record<string, Hero> = {
   // legal pages stay on the built field — a photograph here would be decoration
   privacy: { src: '', focus: 'center' },
   terms: { src: '', focus: 'center' },
+  'sms-opt-in': { src: '', focus: 'center' },
 
   painting: { src: '/img/hero/painting.jpg', focus: 'right center', dim: 0.96 },
   drywall: { src: '/img/hero/drywall.jpg', focus: 'right center', dim: 0.92 },

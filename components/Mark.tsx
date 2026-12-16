@@ -2,26 +2,26 @@
    THE CAMPIONE MARK
    ----------------------------------------------------------------------------
    The double-C used in the field app, rebuilt as vector so it stays sharp at
-   every size and can be recoloured for a dark header.
+   every size and can be recolored for a dark header.
 
    Geometry is measured from the app icon, so the two stay identical:
-     outer ring  centreline r 36.99, stroke 9.80, arc 26° -> 301°
-     inner ring  centreline r 20.02, stroke 8.50, arc 26° -> 305°
-   in a 100 x 100 box centred at 50,50.
+     outer ring  centerline r 36.99, stroke 9.80, arc 26° -> 301°
+     inner ring  centerline r 20.02, stroke 8.50, arc 26° -> 305°
+   in a 100 x 100 box centered at 50,50.
 
    Both rings are `currentColor`, the inner one at reduced opacity so it reads
-   as grey against whatever it sits on — light grey on the dark header, mid grey
-   on paper — without a second asset or a second colour to keep in sync.
+   as gray against whatever it sits on — light gray on the dark header, mid gray
+   on paper — without a second asset or a second color to keep in sync.
 
    The inner ring is deliberately NOT blue. Blue belongs to the painting
-   division; the parent brand is ink and grey, and a blue mark in the header
+   division; the parent brand is ink and gray, and a blue mark in the header
    would say "painting company" on every page of a six-division site.
    ========================================================================== */
 
 type Props = {
   /** Rendered size in px. */
   size?: number;
-  /** Inner ring colour. Defaults to currentColor at 55%, which reads as grey. */
+  /** Inner ring color. Defaults to currentColor at 55%, which reads as gray. */
   inner?: string;
   className?: string;
 };

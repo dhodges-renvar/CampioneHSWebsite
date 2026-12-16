@@ -106,7 +106,7 @@ and **do not upload any of them to the Google Business Profile**, which is
 meant to show the actual business.
 
 The four company pages — services, about, service area, contact — still render
-the built field: ink, a raked wash in the division colour, and fine grain. It
+the built field: ink, a raked wash in the division color, and fine grain. It
 looks finished on its own, and nobody judges a contractor's drywall from a
 photograph of a country road.
 
@@ -156,11 +156,11 @@ underneath, so a hero never renders as a blank box.
 | --- | --- |
 | Phone, address, hours, founding year, rating | `lib/site.ts` |
 | Everything on a division page — copy, services, FAQs, meta | `lib/divisions.ts` |
-| Division colours and their accessible text variants | `lib/divisions.ts` |
+| Division colors and their accessible text variants | `lib/divisions.ts` |
 | Homepage FAQ | `lib/faqs.ts` |
 | Cities and the notes beside them | `lib/areas.ts` |
 | Hero photographs, and how dark each one's scrim runs | `lib/heroes.ts` |
-| Design tokens — colour, type scale, spacing | `app/globals.css` (`:root`) |
+| Design tokens — color, type scale, spacing | `app/globals.css` (`:root`) |
 | Structured data | `lib/schema.ts` |
 
 Adding a seventh division is one object in `DIVISIONS` plus its slug in
@@ -175,7 +175,7 @@ and `llms.txt` all pick it up with no further edits.
 
 ---
 
-## 5. SEO and AI optimisation — what is already in place
+## 5. SEO and AI optimization — what is already in place
 
 - **Per-page metadata** with unique titles and descriptions written for the
   query, not stuffed. Canonical URLs on every page.

@@ -4,7 +4,7 @@
 
 /* ============================================================================
    CAMPIONE HOME SERVICES — design system
-   Parent brand is black and white. Colour only appears where a division
+   Parent brand is black and white. Color only appears where a division
    does the work. The six division hues read together as a painter's fan deck.
    ========================================================================== */
 
@@ -16,8 +16,8 @@
   --paper: #f6f6f4;
   --paper-2: #ecebe8;
   --white: #ffffff;
-  --grey: #7a828a;
-  --grey-2: #9aa2aa;
+  --gray: #7a828a;
+  --gray-2: #9aa2aa;
   --line: #dddcd8;
   --line-dark: rgba(255, 255, 255, 0.14);
 
@@ -32,7 +32,7 @@
   /* set per-page; defaults to painting */
   --accent: var(--painting);
   --accent-text: var(--painting); /* the hue, darkened where it must read as text */
-  --accent-ink: #ffffff; /* text colour placed ON a filled accent */
+  --accent-ink: #ffffff; /* text color placed ON a filled accent */
 
   /* ---- type ---- */
   --sans: 'Archivo Variable', 'Archivo', 'Archivo Fallback', -apple-system,
@@ -56,6 +56,11 @@
   --radius-lg: 6px;
 
   --header-h: 68px;
+
+  /* How far the chat bubble is lifted off the bottom of the viewport. On
+     mobile the call bar owns the bottom 72px and "Call now" must never be
+     covered. Overridden to 0 on desktop below, where there is no call bar. */
+  --chat-offset: 80px;
 }
 
 /* ---- Archivo, with a metric-adjusted fallback so swap is near-invisible ---- */
@@ -171,7 +176,7 @@ p:last-child {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--grey);
+  color: var(--gray);
   margin: 0 0 1rem;
   display: flex;
   align-items: flex-start;
@@ -201,7 +206,7 @@ p:last-child {
 }
 
 .muted {
-  color: var(--grey);
+  color: var(--gray);
 }
 .on-dark .muted {
   color: rgba(255, 255, 255, 0.72);
@@ -408,7 +413,7 @@ p:last-child {
 
 /* ================================================================== hero
    Background images live here and nowhere else. Until real photographs
-   exist, the fallback is a built field: ink, a raked colour wash, and
+   exist, the fallback is a built field: ink, a raked color wash, and
    fine noise. Drop a file in HERO_IMAGES and it layers in automatically. */
 
 .hero {
@@ -518,7 +523,7 @@ p:last-child {
 /* The second headline line carries the division hue. The raw swatch is mixed
    for ink on paper; on a dark hero it falls to roughly 1.5:1, so it gets lifted
    toward white here. Enough white to clear large-text contrast with margin,
-   little enough that the hue still reads as that division's colour. */
+   little enough that the hue still reads as that division's color. */
 .hero h1 .accent-line {
   color: color-mix(in srgb, var(--accent, #fff) 48%, #ffffff);
 }
@@ -659,7 +664,7 @@ p:last-child {
   border-color: var(--swatch);
 }
 
-/* the swatch — the only place the colour is allowed to be this loud */
+/* the swatch — the only place the color is allowed to be this loud */
 .deck__swatch {
   background: var(--swatch);
   color: var(--swatch-on, #fff);
@@ -862,10 +867,10 @@ p:last-child {
   color: var(--accent-text);
 }
 .ticks--no svg {
-  color: var(--grey-2);
+  color: var(--gray-2);
 }
 .ticks--no li {
-  color: var(--grey);
+  color: var(--gray);
 }
 
 .chips {
@@ -971,7 +976,7 @@ p:last-child {
   gap: 1rem;
 }
 
-/* Stacked wordmark. White on black — no grey text on the dark bar. */
+/* Stacked wordmark. White on black — no gray text on the dark bar. */
 /* The mark sits left of the wordmark. The mark's outer ring is currentColor,
    so it turns white on the dark header and ink on the light surfaces without
    needing a second asset. */
@@ -1105,7 +1110,7 @@ p:last-child {
 .nav__menu span {
   display: block;
   font-size: 0.78125rem;
-  color: var(--grey);
+  color: var(--gray);
   line-height: 1.4;
   margin-top: 1px;
 }
@@ -1260,7 +1265,7 @@ p:last-child {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--grey-2);
+  color: var(--gray-2);
   padding: 1.25rem 0 0.5rem;
 }
 .drawer a {
@@ -1277,7 +1282,7 @@ p:last-child {
   width: 10px;
   height: 10px;
   border-radius: 2px;
-  background: var(--sw, var(--grey));
+  background: var(--sw, var(--gray));
   flex: none;
 }
 .drawer .btn {
@@ -1307,7 +1312,7 @@ p:last-child {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--grey-2);
+  color: var(--gray-2);
 }
 .footer ul {
   list-style: none;
@@ -1410,7 +1415,7 @@ p:last-child {
 }
 .field .hint {
   font-size: 0.8125rem;
-  color: var(--grey);
+  color: var(--gray);
 }
 input,
 select,
@@ -1449,7 +1454,7 @@ textarea:focus {
 }
 .form__note {
   font-size: 0.8125rem;
-  color: var(--grey);
+  color: var(--gray);
   line-height: 1.5;
 }
 .form__status {
@@ -1470,12 +1475,72 @@ textarea:focus {
   color: #8a2f20;
 }
 
+/* ------------------------------------------------- SMS consent checkbox
+   Set apart from the required fields on purpose: this one is optional, and
+   it should look optional. The global input rule above sets width 100% and
+   a 50px min-height, so a checkbox has to opt out of all of it. */
+
+.consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.95rem 1rem;
+  background: var(--paper-2);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.consent__box[type='checkbox'] {
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  min-height: 22px;
+  padding: 0;
+  margin: 0;
+  border-radius: 2px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  /* Nudged down so the box sits on the first line of text, not above it. */
+  margin-top: 0.1rem;
+}
+
+.consent__box[type='checkbox']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.consent__text {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+  cursor: pointer;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.consent__links {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--gray);
+}
+
+.consent__links a {
+  text-decoration: underline;
+  color: inherit;
+}
+
+.consent__links a:hover {
+  color: var(--accent-text);
+}
+
 /* ============================================================ breadcrumb */
 
 .crumbs {
   font-size: 0.8125rem;
   padding-block: 0.9rem;
-  color: var(--grey);
+  color: var(--gray);
   border-bottom: 1px solid var(--line);
   background: var(--white);
 }
@@ -1529,7 +1594,7 @@ textarea:focus {
 }
 .stat span {
   font-size: var(--step--1);
-  color: var(--grey);
+  color: var(--gray);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1590,7 +1655,7 @@ textarea:focus {
 .review cite span {
   display: block;
   font-weight: 500;
-  color: var(--grey);
+  color: var(--gray);
 }
 
 .areas-grid {
@@ -1649,6 +1714,33 @@ textarea:focus {
 @media (max-width: 999px) {
   body {
     padding-bottom: 72px;
+  }
+}
+
+/* ------------------------------------------------------- chat widget
+   The widget is injected by a third-party script, so it is reached by
+   attribute rather than by a class of ours. If the vendor changes its
+   markup, this is the one block to update — the selector list is the only
+   place the widget's DOM is referenced. */
+
+#chat-widget-holder,
+.lc_text-widget,
+chat-widget {
+  bottom: var(--chat-offset) !important;
+  z-index: 80 !important; /* under the call bar (90), never over it */
+}
+
+@media (min-width: 1000px) {
+  :root {
+    --chat-offset: 0px;
+  }
+}
+
+@media print {
+  #chat-widget-holder,
+  .lc_text-widget,
+  chat-widget {
+    display: none !important;
   }
 }
 

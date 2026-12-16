@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-// Colours are pulled from the fan deck so the palette carries through the page
+// Colors are pulled from the fan deck so the palette carries through the page
 // instead of living only in the services row.
 const PROMISES = [
   {

@@ -18,6 +18,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { url: `${SITE.url}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
     { url: `${SITE.url}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
+    // Linked from the footer and submitted to carriers as the opt-in evidence
+    // URL, but noindex — it should not compete with the service pages.
+    {
+      url: `${SITE.url}/sms-opt-in`,
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: 0.1,
+    },
   ];
 
   const divisions: MetadataRoute.Sitemap = DIVISIONS.map((d) => ({
