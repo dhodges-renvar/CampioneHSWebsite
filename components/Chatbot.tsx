@@ -63,7 +63,29 @@ export default function Chatbot() {
 
   // All three or nothing. A partial config is worse than no widget: the
   // loader runs, finds no widget to load, and may leave a dead bubble.
-  if (!src || !resourcesUrl || !widgetId) return null;
+  //
+  // But do not fail SILENTLY. NEXT_PUBLIC_ values are inlined at build time,
+  // so a variable that is missing, misspelled, or not ticked for Production
+  // when the build runs produces a page with no widget, no error and no
+  // trace — indistinguishable from the code not being deployed at all. That
+  // ambiguity cost a long afternoon once. The marker below turns it into a
+  // one-second answer: view source and search for chat-widget-config.
+  const missing = [
+    !src && 'NEXT_PUBLIC_CHAT_WIDGET_SRC',
+    !resourcesUrl && 'NEXT_PUBLIC_CHAT_WIDGET_RESOURCES_URL',
+    !widgetId && 'NEXT_PUBLIC_CHAT_WIDGET_ID',
+  ].filter(Boolean);
+
+  if (missing.length) {
+    // Renders nothing a visitor can see. Only the markup carries it.
+    return (
+      <div
+        hidden
+        data-chat-widget-config="not-rendered"
+        data-chat-widget-missing={missing.join(' ')}
+      />
+    );
+  }
 
   return (
     <script

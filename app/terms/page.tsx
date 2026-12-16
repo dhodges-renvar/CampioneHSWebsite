@@ -80,6 +80,9 @@ export default function TermsPage() {
               <b>Program description.</b> {SMS_PROGRAM.description}
             </p>
             <p>
+              <b>{SMS_PROGRAM.eligibility}</b>
+            </p>
+            <p>
               <b>How to opt in.</b> Tick the text message box on our estimate form, sign up at{' '}
               <Link href="/sms-opt-in">our text message signup page</Link>, or give us verbal
               consent on a call, which we log with the date and the wording read to you. In every

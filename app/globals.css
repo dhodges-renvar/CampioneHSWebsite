@@ -1520,9 +1520,14 @@ textarea:focus {
   letter-spacing: 0;
 }
 
+/* Lifted out of the <label> so clicking a policy link no longer toggles the
+   checkbox. Placed in the second grid column so it still reads as one block
+   sitting under the disclosure. */
 .consent__links {
-  display: block;
-  margin-top: 0.4rem;
+  grid-column: 2;
+  margin: 0.4rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
   color: var(--gray);
 }
 

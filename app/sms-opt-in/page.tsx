@@ -52,6 +52,10 @@ export default function SmsOptInPage() {
             <ul className="ticks ticks--yes">
               <li>
                 <IconCheck />
+                <span>{SMS_PROGRAM.eligibility}</span>
+              </li>
+              <li>
+                <IconCheck />
                 <span>{SMS_PROGRAM.frequency}</span>
               </li>
               <li>

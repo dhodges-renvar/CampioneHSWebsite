@@ -160,6 +160,53 @@ export default function PrivacyPage() {
           </div>
 
           <div className="stack">
+            <h2>Data Security</h2>
+            <p>
+              We protect the information you give us against unauthorized access, disclosure,
+              alteration and destruction using a combination of administrative, technical and
+              organizational safeguards. What follows describes what we actually do, not a
+              statement of intent.
+            </p>
+            <p>
+              <b>Technical safeguards.</b> This website is served only over an encrypted TLS
+              connection, enforced for the site and its subdomains by a preloaded HTTP Strict
+              Transport Security policy, so a browser will not connect to it unencrypted. Form
+              submissions travel over that encrypted connection to a server-side endpoint; the
+              credentials used to write to our database exist only on the server and are never
+              included in anything sent to your browser. Our consent records live in a private
+              database schema that is not publicly reachable and can only be written through a
+              single controlled database function. Your IP address is never stored as given — it
+              is converted to a one-way SHA-256 hash, which lets us spot abuse without retaining
+              the address itself. The site sets browser protections against content-type
+              guessing, framing by other sites, and referrer leakage, and denies camera,
+              microphone and location access outright. Our website host and our database provider
+              both encrypt stored data at rest and maintain their own security programs.
+            </p>
+            <p>
+              <b>Administrative safeguards.</b> Access to customer records is limited to the
+              people who need it to quote, schedule or perform your work. Subcontractors receive
+              the property address and scheduling details for the job they are on, and your
+              contact details only when they need to reach you. Our consent records are
+              append-only — an entry is never edited or overwritten, so the history of what was
+              agreed and when cannot be quietly rewritten.
+            </p>
+            <p>
+              <b>Organizational safeguards.</b> We collect as little as we can get away with, and
+              that is itself a security measure: this website has no accounts, no logins and no
+              payment processing, so there are no passwords and no card numbers here to steal. We
+              never ask for a Social Security number, a bank account or a card number through this
+              website, by text message or through the chat assistant, and you should treat any
+              message claiming otherwise as fraudulent. Our forms are rate limited and screened
+              for automated submission.
+            </p>
+            <p>
+              No method of transmission or storage is completely secure, and we do not claim
+              otherwise. If we become aware of a breach affecting your personal information we
+              will notify you as required by {SITE.stateFull} law.
+            </p>
+          </div>
+
+          <div className="stack">
             <h2>How long we keep it</h2>
             <p>
               Estimate requests stay in our records for as long as we might reasonably need them —
