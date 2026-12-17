@@ -3,6 +3,7 @@ import { createHash } from 'crypto';
 import { SITE } from '@/lib/site';
 import { rateLimit, LEAD_PER_IP, LEAD_GLOBAL } from '@/lib/ratelimit';
 import { toE164, DISCLOSURE_VERSION, CONSENT_PURPOSE } from '@/lib/sms';
+import { screenLead } from '@/lib/spam';
 
 /** Biggest body we will even parse. A real lead is a couple of kB. */
 const MAX_BODY = 32 * 1024;
@@ -66,6 +67,31 @@ async function toSupabase(body: Payload) {
   if (!res.ok) {
     return { ok: false, reason: 'rejected' as const, detail: await res.text() };
   }
+  return { ok: true as const };
+}
+
+/* Captures a screened submission WITHOUT promoting it to a contact or a lead.
+   Writes to the same web_submissions table intake_web_lead uses, with the
+   reason in the error column and lead_id left null, so v_web_leads never shows
+   it and the sync never sees it. Nothing is discarded — v_web_spam lists these
+   for review, and a wrongly held one has the whole payload to recover from. */
+async function quarantineLead(body: Payload, reason: string) {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return { ok: false, reason: 'not_configured' as const };
+
+  const res = await fetch(`${url.replace(/\/$/, '')}/rest/v1/rpc/quarantine_web_lead`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+    },
+    body: JSON.stringify({ p: body, p_reason: reason }),
+    cache: 'no-store',
+  });
+
+  if (!res.ok) return { ok: false, reason: 'rejected' as const, detail: await res.text() };
   return { ok: true as const };
 }
 
@@ -257,6 +283,38 @@ export async function POST(req: Request) {
   body.ip_hash =
     ip && ip !== 'unknown' ? createHash('sha256').update(ip).digest('hex').slice(0, 32) : '';
   body.user_agent = clean(req.headers.get('user-agent'), 300);
+
+  /* --- screening -----------------------------------------------------------
+     Runs after validation, because the screen reads ip_hash, and before any
+     service is touched, because the whole point is to not touch them.
+
+     A held submission is still captured — quarantineLead writes the full
+     payload and the reason to web_submissions, which is the same raw-capture
+     table intake_web_lead writes to. What it does NOT do is create the contact
+     row and the lead row. That matters more than the notification: the lead
+     row is what the field app shows on Jorge's Today page and what the
+     HighLevel sync picks up, so suppressing only the push would leave both
+     databases polluted anyway.
+
+     Consent is skipped too. A sales rep ticking the SMS box has no business in
+     the A2P consent ledger, and that ledger is the evidence for the carrier
+     registration — it stays clean.
+
+     The response is a normal success. Telling a sender they were filtered just
+     teaches them what to change. */
+  const screen = screenLead(body);
+  if (screen.blocked) {
+    const q = await quarantineLead(body, screen.reason);
+    console.warn('[lead] HELD', {
+      reason: screen.reason,
+      email: body.email,
+      phone: body.phone,
+      ip_hash: body.ip_hash,
+      stored: q.ok,
+    });
+    if (!q.ok) console.error('[lead] held submission not captured', q);
+    return NextResponse.json({ ok: true });
+  }
 
   /* Consent is recorded by its own RPC, AFTER the lead lands — never folded
      into intake_web_lead. That function is working and the spec says not to
